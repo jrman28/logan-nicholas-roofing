@@ -1,0 +1,652 @@
+/**
+ * =============================================================================
+ * styles.css — Logan Nicholas Construction: Roofing & Exteriors
+ * =============================================================================
+ *
+ * DESIGN AESTHETIC: "Traditional Clean"
+ *   A premium, trust-first design language that communicates reliability
+ *   to the North Alabama homeowner demographic. Deliberately avoids the
+ *   trendy dark-industrial look common in contractor sites.
+ *
+ * COLOR PALETTE:
+ *   --color-dark         #0B1221   Deep midnight navy (nav, footer, overlays)
+ *   --color-dark-muted   #16213E   Secondary navy
+ *   --color-accent       #B87333   Polished copper (CTAs, icons, dividers)
+ *   --color-accent-hover #9C5E26   Darker copper (hover states)
+ *   --color-light        #FDFDF2   Warm ivory (section backgrounds)
+ *   --color-white        #FFFFFF   Pure white (card backgrounds)
+ *
+ * FONT STACK:
+ *   Headings → Playfair Display (serif) — authority, editorial
+ *   Body     → Inter (sans-serif) — gold standard legibility
+ *   Labels   → Source Code Pro (monospace) — license #s, trust badges
+ *
+ * CSS SECTIONS:
+ *   1. Design Tokens (:root)   7. Navigation
+ *   2. Reset & Base            8. Hero Section
+ *   3. Typography              9. Trust Strip
+ *   4. Buttons                10. Services Grid
+ *   5. Layout Utilities       11. Facebook CTA
+ *   6. Accent Divider         12. Final CTA / Footer / Mobile
+ * =============================================================================
+ */
+
+:root {
+  /* ── Core Palette ─────────────────────────────────────────────────── */
+  --color-dark: #0B1221;           /* Deep midnight navy */
+  --color-dark-muted: #16213E;     /* Secondary dark surfaces */
+  --color-accent: #B87333;         /* Polished copper — primary brand accent */
+  --color-accent-hover: #9C5E26;   /* Darker copper for hover states */
+  --color-light: #FDFDF2;          /* Warm ivory — section backgrounds */
+  --color-white: #FFFFFF;          /* Pure white — card backgrounds */
+
+  /* ── Typography ───────────────────────────────────────────────────── */
+  --font-heading: 'Playfair Display', serif; /* Authority + editorial feel */
+  --font-body: 'Inter', sans-serif;          /* Clean, highly legible */
+  --font-mono: 'Source Code Pro', monospace; /* Trust badges, labels */
+
+  /* ── Spacing ──────────────────────────────────────────────────────── */
+  --spacing-section: clamp(48px, 6vw, 80px); /* Fluid section padding */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #1A1A1A;
+  background-color: var(--color-white);
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -ms-hyphens: none !important;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Typography Details */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-transform: none; /* Traditional serif feels better in sentence/title case than full uppercase */
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  text-wrap: balance;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+}
+
+.label-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 4vw, 1.125rem);
+  padding: 16px clamp(16px, 4vw, 32px);
+  white-space: nowrap;
+  line-height: 1.2;
+  border-radius: 4px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  border: 2px solid var(--color-accent);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn i {
+  font-size: 1.5rem;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+.btn-outline:hover {
+  background-color: rgba(184, 115, 51, 0.1);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.fb-btn {
+  background-color: #1877F2;
+  border-color: #1877F2;
+  color: var(--color-white);
+}
+.fb-btn:hover {
+  background-color: #1464d4;
+  border-color: #1464d4;
+}
+
+/* Section Common */
+.section {
+  padding: var(--spacing-section) 5%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Divider */
+.accent-divider {
+  height: 4px;
+  background-color: var(--color-accent);
+  width: 100%;
+  transform-origin: left;
+}
+
+/* ---- 1. Sticky Nav ---- */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  padding: 16px 5%;
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 4vw, 1.35rem); /* Scaled down for mobile safety */
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 12px);
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column; /* Stacked for better mobile real estate */
+  line-height: 1.1;
+}
+
+.logo-text span {
+  font-size: 0.7em;
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 768px) {
+  .logo-text {
+    flex-direction: row;
+    gap: 8px;
+    align-items: baseline;
+  }
+}
+
+.nav-mark {
+  flex-shrink: 0;
+}
+
+.nav-logo span {
+  color: var(--color-accent);
+}
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.nav-cta:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* ---- 2. Hero Section ---- */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-section) 5%;
+  color: var(--color-white);
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('assets/hero-bg.png') center/cover no-repeat;
+  z-index: -2;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(11, 18, 33, 0.4) 0%, rgba(11, 18, 33, 0.85) 100%);
+  z-index: -1;
+}
+
+.hero-content {
+  max-width: 900px;
+  z-index: 1;
+}
+
+.hero-subheadline {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 9vw, 5rem);
+  margin-bottom: 16px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  hyphens: none !important;
+}
+
+.hero-desc {
+  font-size: 1.25rem;
+  color: #DDD;
+  margin-bottom: 16px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  color: var(--color-light); /* Better contrast */
+  margin-bottom: 24px;
+  font-size: clamp(0.75rem, 3vw, 0.9rem);
+  line-height: 1;
+  background-color: rgba(11, 18, 33, 0.65); /* Darker glass for contrast */
+  border: 1px solid rgba(184, 115, 51, 0.5); /* Stronger copper border */
+  padding: 8px 16px;
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+  animation: border-breathe 4s infinite ease-in-out;
+}
+
+.hero-location i {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-location i::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  z-index: -1;
+  animation: beacon-ping 2.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes beacon-ping {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+@keyframes border-breathe {
+  0%, 100% { border-color: rgba(184, 115, 51, 0.3); box-shadow: 0 0 0 rgba(184, 115, 51, 0); }
+  50% { border-color: rgba(184, 115, 51, 0.7); box-shadow: 0 0 15px rgba(184, 115, 51, 0.15); }
+}
+
+.hero-trust-line {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  color: #C5C5C5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hero-trust-line span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero-trust-line i {
+  color: var(--color-accent);
+}
+
+/* ---- 3. Trust Strip ---- */
+.trust-strip {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  padding: 32px 5%;
+}
+
+.trust-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 4vw, 1.25rem);
+}
+
+.trust-item span {
+  display: inline-block;
+}
+
+.trust-item i {
+  font-size: 2rem;
+}
+
+/* ---- 4. Services Section ---- */
+.services-section {
+  background-color: var(--color-light); /* Premium ivory background for services */
+}
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-header .label-mono {
+  color: var(--color-accent);
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.section-header h2 {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--color-dark);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.service-card {
+  background-color: var(--color-white);
+  padding: 40px 32px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--color-dark); /* Subtle deep navy top bar */
+  box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05); /* Clean, airy shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px -15px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+  width: 64px;
+  height: 64px;
+  background-color: rgba(184, 115, 51, 0.1);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+.service-card h3 {
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #4A4A4A;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  line-height: 1.7;
+}
+
+/* ---- 5. Google Reviews CTA ---- */
+.reviews-section {
+  background-color: var(--color-white);
+  border-top: 1px solid #EAEAEA;
+}
+
+.reviews-box {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(20px, 5vw, 40px);
+  background-color: var(--color-white);
+  border: 1px solid rgba(184, 115, 51, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+}
+
+.reviews-box i.ph-star-fill {
+  color: var(--color-accent);
+  font-size: 2rem;
+  margin: 0 4px 16px;
+}
+
+.reviews-box h2 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin-bottom: 16px;
+}
+
+.reviews-box p {
+  color: #555;
+  margin-bottom: 32px;
+  font-size: 1.125rem;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- 6. Final CTA Section ---- */
+.cta-section {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  text-align: center;
+  padding: 100px 5%;
+}
+
+.cta-section h2 {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  margin-bottom: 24px;
+}
+
+.cta-section p {
+  font-size: 1.25rem;
+  color: #4A4A4A;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.huge-phone {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 10vw, 5rem);
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 40px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.huge-phone:hover {
+  color: var(--color-accent-hover);
+}
+
+.cta-subnote {
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  color: #888;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+/* ---- 7. Footer ---- */
+.footer {
+  background-color: var(--color-dark);
+  color: #A0B0C4;
+  text-align: center;
+  padding: 60px 5%;
+  font-size: 0.875rem;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-logo span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.footer-logo strong {
+  color: var(--color-accent);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.footer-divider {
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin: 16px auto;
+}
+
+/* ---- Mobile Responsiveness ---- */
+@media (max-width: 768px) {
+  .nav-logo {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+  
+  .trust-strip {
+    padding: 24px 5%;
+  }
+  
+  .trust-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .nav-cta {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%; /* Modern circular touch target */
+    justify-content: center;
+  }
+  
+  .nav-cta span {
+    display: none; /* Hide word "Call" on small screens, keep icon */
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-trust-line {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

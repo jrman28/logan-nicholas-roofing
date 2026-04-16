@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect width="64" height="64" rx="8" fill="#0B1221"/>
+  <!-- Roof gable -->
+  <polyline points="6,42 32,12 58,42" stroke="#B87333" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Ridge cap accent dot -->
+  <circle cx="32" cy="12" r="2.5" fill="#B87333"/>
+  <!-- LNC monogram -->
+  <text x="32" y="56" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700" fill="#FDFDF2" letter-spacing="2">LNC</text>
+</svg>
